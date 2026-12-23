@@ -1,0 +1,595 @@
+// Unit 1 · Problem solving. Our own words; see WRITING_GUIDE.md.
+export default {
+  chapters: [
+    // ───────────────────────── Chapter 1 ─────────────────────────
+    {
+      n: 1, title: 'Understanding algorithms', page: 4, lastPage: 11,
+      goal: 'Read an algorithm in words, shapes or code, and say what it does.',
+      lessons: [
+        { title: 'Ways to write an algorithm', ideas: [
+          {
+            code: '1.1.1', pages: '4–5', title: 'What an algorithm is',
+            teach: [
+              'An **algorithm** is a set of exact steps that solves a problem or completes a task.',
+              'Every step must be **unambiguous**, which means it can be read in only one way. “Add some salt” is open to argument. “Add 5 g of salt” is not.',
+              'The steps form a **sequence**: they happen in a fixed order, and they come to an end.',
+              'A good algorithm is accurate (the result is right), consistent (the same input always gives the same result) and efficient (it wastes little time or memory).',
+              'An algorithm is the plan. A program is that plan written in a language a computer can run, such as Python.',
+            ],
+            example: { text: 'Task: find the lowest of three prices. “Pick the best one” is not an algorithm, because “best” is not defined. This is one: 1. Write down price A. 2. If price B is lower than the number written down, replace it with B. 3. If price C is lower than the number written down, replace it with C. 4. Read out the number. Anyone who follows these steps gets the same answer.' },
+            tip: 'If a question asks what an algorithm is, mention both ideas: precise steps, and solving a problem.',
+            questions: [
+              { type: 'mc', prompt: 'Which of these instructions is unambiguous?', options: ['Heat the oven until it is hot', 'Wait a little while, then stir', 'Heat the oven to 180 °C', 'Cut the cake into small pieces'], answer: 2, why: '180 °C has only one meaning. “Hot”, “a little while” and “small” mean different things to different people.' },
+              { type: 'fill', prompt: 'Rule: if the number is even, halve it; if it is odd, multiply it by 3 and add 1. Repeat until the number is 1. Starting from 6, how many times is the rule applied?', accept: ['8', 'eight', '8 times', 'eight times'], why: 'The values go 6, 3, 10, 5, 16, 8, 4, 2, 1. That is nine values but only eight steps between them.' },
+              { type: 'mc', prompt: 'A program is given the same ten numbers twice and shows two different averages. Which quality is it missing?', options: ['Consistency', 'Efficiency', 'A longer sequence', 'A high-level language'], answer: 0, why: 'A consistent algorithm gives the same result every time it is given the same input.' },
+              { type: 'order', prompt: 'Put these steps in order to find the average of two numbers and show it.', lines: ['Input the first number', 'Input the second number', 'Add the two numbers together', 'Divide the result by 2', 'Output the answer'], why: 'You cannot add before you have both numbers, and you must add before you divide. The order of the steps is part of the algorithm.' },
+            ],
+          },
+          {
+            code: '1.1.1b', pages: '6–7', title: 'Reading a flowchart', figure: 'flow-symbols',
+            teach: [
+              'A **flowchart** draws an algorithm as shapes joined by arrows, so you can see the path through it.',
+              'Each shape has one job. Use only the standard shapes, so that anyone can read your chart.',
+              'Arrows show which step comes next. A **decision** asks a yes or no question and has two arrows out of it, one marked Yes and one marked No.',
+              'To read a flowchart, begin at Start and follow the arrows. At each diamond, work out the answer and take that exit.',
+              'If an arrow leads back to an earlier shape, those steps are repeated.',
+            ],
+            table: { head: ['Shape', 'Job', 'Example'], rows: [['Rounded rectangle', 'Start or end', 'Start'], ['Parallelogram', 'Input or output', 'Input age'], ['Rectangle', 'Process', 'Add 1 to count'], ['Diamond', 'Decision', 'Is age > 17?']] },
+            example: { text: 'A bus ticket machine: Start. Parallelogram: Input age. Diamond: Is age < 5? The Yes arrow goes to a parallelogram: Output “Free”. The No arrow goes to a rectangle: Set fare to 2, and then to a parallelogram: Output fare. Both paths meet at End. For age 3 you take Yes and see Free. For age 9 you take No and see 2.' },
+            tip: 'When you draw a decision, label both exits. An unlabelled arrow can lose the mark.',
+            questions: [
+              { type: 'mc', prompt: 'Which flowchart shape normally represents a decision?', options: ['Rectangle', 'Parallelogram', 'Rounded rectangle', 'Diamond'], answer: 3, why: 'The diamond represents a decision and its outgoing arrows show possible branches.' },
+              { type: 'mc', prompt: 'A flowchart reads an age, checks whether it is at least 18, then displays a message. Which shapes appear, in order, between the start and end symbols?', options: ['Rectangle, diamond, rectangle', 'Parallelogram, diamond, parallelogram', 'Diamond, rectangle, parallelogram', 'Parallelogram, rectangle, diamond'], answer: 1, why: 'Reading the age and showing the message are input and output, so both use parallelograms; the yes/no check between them is a diamond.' },
+              { type: 'fill', prompt: 'How many arrows should lead out of a decision symbol in a flowchart?', accept: ['2', 'two'], why: 'One exit is for Yes and the other is for No, so there are always two ways out.' },
+              { type: 'order', prompt: 'A flowchart reads the side of a square, works out its area and shows it. Put the symbols in order.', lines: ['Rounded rectangle: Start', 'Parallelogram: Input side', 'Rectangle: Set area to side * side', 'Parallelogram: Output area', 'Rounded rectangle: End'], why: 'Input and output share the parallelogram, and the calculation between them is a process, so it goes in a rectangle.' },
+            ],
+          },
+          {
+            code: '1.1.1c', pages: '5–8', title: 'Written descriptions and pseudocode',
+            teach: [
+              'One algorithm can be written as a **written description**, a flowchart, **pseudocode** or program code. The logic stays the same.',
+              'A written description is a list of sentences. It is quick to write, but words can be vague.',
+              'Pseudocode is set out like code but is written for people. You plan the logic without worrying about the rules of one language.',
+              'Pearson exams use a fixed set of commands. `RECEIVE` gets input, `SET … TO` stores a value and `SEND` shows output.',
+              'Text goes in quotation marks. `SEND "cost" TO DISPLAY` shows the word cost. `SEND cost TO DISPLAY` shows the value stored in cost.',
+            ],
+            example: {
+              text: 'Description: ask for the width and the length of a field, add them, double the result, and show it. The pseudocode below does the same job. With 6 and 4 it works out (6 + 4) * 2 and shows 20.',
+              lang: 'pseudo', code: 'RECEIVE width FROM (INTEGER) KEYBOARD\nRECEIVE length FROM (INTEGER) KEYBOARD\nSET fence TO (width + length) * 2\nSEND fence TO DISPLAY', inputs: ['6', '4'], output: '20',
+            },
+            tip: 'RECEIVE needs a data type in brackets, for example (INTEGER) or (STRING), before KEYBOARD.',
+            questions: [
+              { type: 'mc', prompt: 'Why might a team plan in pseudocode before writing any Python?', options: ['The computer runs pseudocode faster than Python', 'Pseudocode removes the need to test the program', 'Pseudocode can only be read by one person', 'They can think about the logic, not one language’s rules'], answer: 3, why: 'Pseudocode has a loose, readable layout, so the team can agree on the steps first and deal with exact syntax later.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'Look carefully at the quotation marks. What is displayed?', code: 'SET score TO 9\nSET score TO score + 1\nSEND "score" TO DISPLAY', expect: 'score', why: 'The quotation marks make it text, so the word score appears. Without them the value 10 would appear.' },
+              { type: 'order', prompt: 'An algorithm reads a price, then a quantity, works out the cost and shows it. Put the pseudocode in order.', lines: ['RECEIVE price FROM (INTEGER) KEYBOARD', 'RECEIVE quantity FROM (INTEGER) KEYBOARD', 'SET cost TO price * quantity', 'SEND cost TO DISPLAY'], why: 'Both inputs must be stored before they can be multiplied, and the cost must exist before it can be sent to the display.' },
+              { type: 'mc', prompt: 'Which line of pseudocode stores a whole number typed by the user?', options: ['RECEIVE age FROM (INTEGER) KEYBOARD', 'SEND age TO KEYBOARD', 'SET age TO "INTEGER"', 'SEND "age" TO DISPLAY'], answer: 0, why: 'RECEIVE is the input command. It names the variable, the type of data and the device the data comes from.' },
+            ],
+          },
+          {
+            code: '1.1.1d', pages: '8–10', title: 'Variables, constants and good names',
+            teach: [
+              'A **variable** is a named place in memory. It holds one value at a time, and that value can change while the program runs.',
+              'A **constant** is a named value that is set once and then stays the same.',
+              'The name itself is called an **identifier**. Each one must be different, must not contain spaces, and should say what is stored: `ticketPrice` is better than `x`.',
+              'To join words, use camel case (`ticketPrice`) or snake case (`ticket_price`). Pick one style and keep to it.',
+              'Giving a variable a new value wipes out the old one. Copying a value into another variable does not link the two.',
+            ],
+            example: {
+              text: 'A coach always has 52 seats, so SEATS is a constant. The number of bookings goes up, so booked is a variable: it holds 10, then 13. The program shows 52 - 13 = 39 free seats.',
+              lang: 'pseudo', code: 'CONST INTEGER SEATS\nSET SEATS TO 52\nSET booked TO 10\nSET booked TO booked + 3\nSEND SEATS - booked TO DISPLAY', output: '39',
+            },
+            questions: [
+              { type: 'mc', prompt: 'A program works out a driver’s pay. Which value is best stored as a constant?', options: ['Miles driven so far', 'Minutes in an hour', 'Hours worked today', 'Name of the driver'], answer: 1, why: 'There are always 60 minutes in an hour. The other values are different for each day or each driver.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'What is displayed?', code: 'SET a TO 5\nSET b TO a\nSET a TO 8\nSEND b TO DISPLAY', expect: '5', why: 'b was given a copy of the 5. Changing a later has no effect on b.' },
+              { type: 'mc', prompt: 'Which identifier is the best choice for the number of pupils who are absent today?', options: ['n', 'pupils absent today', 'pupilsAbsent', 'thing2'], answer: 2, why: 'It says what is stored and has no spaces. “pupils absent today” is clear, but spaces are not allowed in an identifier.' },
+              { type: 'fill', prompt: 'What is the technical word for the name you give to a variable or a constant?', accept: ['identifier', 'an identifier', 'identifiers', 'the identifier'], why: 'An identifier identifies one variable or constant, so every identifier in the program has to be different.' },
+            ],
+          },
+        ] },
+        { title: 'Working through an algorithm', ideas: [
+          {
+            code: '1.1.1e', pages: '8–9', title: 'Arithmetic operators',
+            teach: [
+              'Algorithms do sums with seven **arithmetic operators**. You know most of them already.',
+              '`DIV` and `MOD` are a pair. `DIV` tells you how many whole times one number fits into another. `MOD` tells you what is left over.',
+              'That makes `MOD` a handy test: when `n MOD 2` is 0, nothing is left over, so n is even.',
+              'Work out brackets first, then powers, then `*`, `/`, `DIV` and `MOD`, and last `+` and `-`.',
+              'Python writes some of them differently: `DIV` is `//`, `MOD` is `%` and `^` is `**`.',
+            ],
+            table: { head: ['Operator', 'Job', 'Example'], rows: [['+', 'Add', '7 + 2 = 9'], ['-', 'Subtract', '7 - 2 = 5'], ['*', 'Multiply', '7 * 2 = 14'], ['/', 'Divide', '7 / 2 = 3.5'], ['DIV', 'Whole number part', '7 DIV 2 = 3'], ['MOD', 'Remainder', '7 MOD 2 = 1'], ['^', 'To the power of', '7 ^ 2 = 49']] },
+            example: {
+              text: 'Turn 200 minutes into hours and minutes. 60 fits into 200 three whole times, so 200 DIV 60 is 3. Three hours use up 180 minutes, so 200 MOD 60 is 20. The answer is 3 hours 20 minutes.',
+              lang: 'pseudo', code: 'SET minutes TO 200\nSEND minutes DIV 60 TO DISPLAY\nSEND minutes MOD 60 TO DISPLAY', output: '3\n20',
+            },
+            tip: 'If the first number is smaller, DIV gives 0 and MOD gives the first number: 4 DIV 9 = 0 and 4 MOD 9 = 4.',
+            questions: [
+              { type: 'fill', prompt: 'Work out 29 DIV 6.', accept: ['4', 'four'], why: '6 fits into 29 four whole times (24). The 5 left over is what MOD would give.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'What is displayed?', code: 'SET answer TO 17 MOD 5 + 2 ^ 3\nSEND answer TO DISPLAY', expect: '10', why: 'The power comes first (8), then MOD (17 = 3 fives and 2 left over), and last the addition: 2 + 8 = 10.' },
+              { type: 'mc', prompt: 'A farmer packs eggs into boxes of 6. Which expression gives the number of eggs left without a full box?', options: ['eggs / 6', 'eggs DIV 6', 'eggs * 6', 'eggs MOD 6'], answer: 3, why: 'MOD gives the remainder. DIV would give the number of full boxes instead.' },
+              { type: 'fill', prompt: 'Work out 20 - 2 * (3 + 4).', accept: ['6', 'six'], why: 'Brackets first: 7. Then multiply: 2 * 7 = 14. Then subtract: 20 - 14 = 6.' },
+            ],
+          },
+          {
+            code: '1.1.3', pages: '8–10', title: 'Explaining what an algorithm does',
+            teach: [
+              'To explain an algorithm, say what it is for and how its steps get there. Do not just read out each line.',
+              'Look for four things: what goes in, which values change, which conditions or loops control the path, and what comes out.',
+              'Learn the common patterns. Adding 1 each time is a **counter**. Adding the item itself each time is a **running total**. Replacing a value when a bigger one appears finds the largest.',
+              'A swap uses a third variable, often called `temp`. It keeps a copy of the first value, which would be lost when the second is written over it.',
+            ],
+            example: {
+              text: 'Weak: “It sets n to 0, then it loops, then it adds 1.” Strong: “It counts how many temperatures are below zero. n starts at 0. Each temperature is compared with 0, and n goes up by 1 only when it is lower. At the end n is displayed.” The strong answer links each step to the purpose.',
+              lang: 'pseudo', code: 'SET temps TO [4, -2, 7, -5, -1]\nSET n TO 0\nFOR EACH t FROM temps DO\n    IF t < 0 THEN\n        SET n TO n + 1\n    END IF\nEND FOREACH\nSEND n TO DISPLAY', output: '3',
+            },
+            tip: 'Use the names of the variables in your answer. It shows that you followed the algorithm.',
+            questions: [
+              { type: 'mc', prompt: 'What makes an explanation of an algorithm strongest?', options: ['Copy every line without comment', 'Describe how the steps transform input into the required output', 'Name the programming language only', 'State that the algorithm is efficient without evidence'], answer: 1, why: 'An explanation links operations and conditions to the algorithm’s goal.' },
+              { type: 'mc', prompt: 'An algorithm sets c to 0, then looks at each number in a list. When number MOD 2 = 0, it adds 1 to c. What does c hold at the end?', options: ['How many numbers are even', 'The total of the even numbers', 'How many numbers are odd', 'The last even number found'], answer: 0, why: 'MOD 2 = 0 picks out even numbers. Adding 1 counts them; adding the number itself would have given their total.' },
+              { type: 'fill', prompt: 'A swap normally uses a third variable, temp. A student leaves it out and writes: SET a TO b, then SET b TO a. If a is 3 and b is 8 at the start, what is b at the end?', accept: ['8', 'eight'], why: 'The first line overwrites the 3 with 8, so the old value of a is lost. The purpose of temp is to keep a copy of it.' },
+              { type: 'order', prompt: 'Put the lines in order so that first and second swap their values. The value of first is saved before anything else happens.', lines: ['SET temp TO first', 'SET first TO second', 'SET second TO temp'], why: 'temp must save the value of first before it is overwritten. The saved copy then goes into second.' },
+            ],
+          },
+          {
+            code: '1.1.4', pages: '10–11', title: 'Working out the output',
+            teach: [
+              'To find the output, pretend to be the computer: do one line at a time, in order, with the values you have right now.',
+              'Write each variable down and change it whenever it gets a new value. Do not keep it in your head.',
+              'At a condition, put in the current values and decide whether it is true or false before you move on.',
+              'Take care at the edges. `x > 5` is false when x is exactly 5. `FOR i FROM 2 TO 6` includes both the 2 and the 6.',
+              'Only `SEND` (or `print` in Python) shows anything. If it comes after the loop, it runs once.',
+            ],
+            table: { head: ['After', 'n', 'total'], rows: [['Start', '4', '0'], ['Pass 1', '2', '4'], ['Pass 2', '0', '6']] },
+            example: {
+              text: 'n starts at 4 and total at 0. In pass 1, total becomes 4 and then n becomes 2. In pass 2, total becomes 6 and then n becomes 0. Now n > 0 is false, so the loop ends and 6 is shown.',
+              lang: 'pseudo', code: 'SET n TO 4\nSET total TO 0\nWHILE n > 0 DO\n    SET total TO total + n\n    SET n TO n - 2\nEND WHILE\nSEND total TO DISPLAY', output: '6',
+            },
+            questions: [
+              { type: 'mc', prompt: 'A variable starts at 3; the algorithm adds 4 and then doubles it. What is output?', options: ['11', '10', '14', '7'], answer: 2, why: 'Assignments run in order: 3 + 4 = 7, then 7 × 2 = 14.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'The user enters 12. What is displayed?', code: 'RECEIVE n FROM (INTEGER) KEYBOARD\nSET total TO 0\nFOR i FROM 2 TO n DO\n    IF n MOD i = 0 THEN\n        SET total TO total + i\n    END IF\nEND FOR\nSEND total TO DISPLAY', inputs: ['12'], expect: '27', why: 'It adds every value from 2 to 12 that divides 12 exactly: 2 + 3 + 4 + 6 + 12 = 27. The loop includes 12 itself but starts after 1.' },
+              { type: 'trace', lang: 'python', prompt: 'What does this program print? Type both values with a space between them.', code: 'x = 40\ncount = 0\nwhile x > 5:\n    x = x // 2\n    count = count + 1\nprint(count, x)', expect: '3 5', why: 'x goes 40, 20, 10, 5. When x is exactly 5 the test x > 5 is false, so the loop stops after 3 passes.' },
+              { type: 'fill', prompt: 'k starts at 10. WHILE k > 10, the algorithm takes 3 away from k. What is k at the end?', accept: ['10', 'ten'], why: '10 is not greater than 10, so the condition is false at once and the loop never runs.' },
+            ],
+          },
+        ] },
+      ],
+      words: [
+        { term: 'algorithm', def: 'A set of exact steps that solves a problem or completes a task.', code: '1.1.1', also: ['algorithms'] },
+        { term: 'unambiguous', def: 'Clear enough to have only one possible meaning.', code: '1.1.1' },
+        { term: 'sequence', def: 'Steps carried out one after another in a fixed order.', code: '1.1.1' },
+        { term: 'flowchart', def: 'A diagram that shows an algorithm as standard shapes joined by arrows.', code: '1.1.1b', also: ['flowcharts'] },
+        { term: 'decision', def: 'A yes or no question in a flowchart. It is drawn as a diamond with two exits.', code: '1.1.1b' },
+        { term: 'written description', def: 'An algorithm written as a list of ordinary sentences.', code: '1.1.1c' },
+        { term: 'pseudocode', def: 'A code-like way to plan an algorithm for people to read, not tied to one language.', code: '1.1.1c' },
+        { term: 'variable', def: 'A named place in memory whose value can change while a program runs.', code: '1.1.1d', also: ['variables'] },
+        { term: 'constant', def: 'A named value that is set once and never changes while a program runs.', code: '1.1.1d', also: ['constants'] },
+        { term: 'identifier', def: 'The name given to a variable, a constant or another item in a program.', code: '1.1.1d', also: ['identifiers'] },
+        { term: 'arithmetic operator', def: 'A symbol or word that does a calculation, such as +, * or MOD.', code: '1.1.1e', also: ['arithmetic operators'] },
+        { term: 'DIV', def: 'Division that keeps only the whole number part: 7 DIV 2 is 3.', code: '1.1.1e' },
+        { term: 'MOD', def: 'The remainder after a division: 7 MOD 2 is 1.', code: '1.1.1e' },
+        { term: 'counter', def: 'A variable that goes up by 1 each time something happens.', code: '1.1.3' },
+        { term: 'running total', def: 'A variable that each new value is added to, one at a time.', code: '1.1.3' },
+      ],
+    },
+
+    // ───────────────────────── Chapter 2 ─────────────────────────
+    {
+      n: 2, title: 'Creating algorithms', page: 12, lastPage: 14,
+      goal: 'Build algorithms from three constructs, find their errors and turn them into code.',
+      lessons: [
+        { title: 'The building blocks', ideas: [
+          {
+            code: '1.1.2', pages: '12–14', title: 'Sequence, selection and iteration', figure: 'flow-loop',
+            teach: [
+              'Every algorithm is built from three **constructs**: sequence, selection and iteration.',
+              'Sequence means that steps run one after another, in order.',
+              '**Selection** means that a **condition** is tested and the result decides which steps run. In pseudocode this is `IF … THEN … ELSE … END IF`.',
+              '**Iteration** means that steps are repeated. In pseudocode you can use `WHILE`, `REPEAT` or `FOR`. We also call this a loop.',
+              'In a flowchart, selection and iteration both use a diamond. If both exits lead forwards, it is selection. If one exit goes back to an earlier step, it is iteration.',
+            ],
+            example: {
+              text: 'A tank holds 50 litres and is filled 8 litres at a time. The first line is part of the sequence. The WHILE is iteration: it repeats 7 times, until litres is 56. The IF is selection: 56 is over 50, so the first message is shown.',
+              lang: 'pseudo', code: 'SET litres TO 0\nWHILE litres < 50 DO\n    SET litres TO litres + 8\nEND WHILE\nIF litres > 50 THEN\n    SEND "Over by " & (litres - 50) TO DISPLAY\nELSE\n    SEND "Exactly full" TO DISPLAY\nEND IF', output: 'Over by 6',
+            },
+            questions: [
+              { type: 'mc', prompt: 'Which construct is needed to repeat a step for every item in a list?', options: ['Sequence only', 'Selection only', 'Iteration', 'A constant'], answer: 2, why: 'Iteration repeats a block, often once per item or while a condition remains true.' },
+              { type: 'fill', prompt: 'A drinks machine checks if you have paid enough, then either gives you the drink or shows a message. Which construct makes this choice?', accept: ['selection', 'a selection', 'selection construct', 'selection statement', 'if', 'if statement', 'if else', 'if-else'], why: 'A condition is tested once and one of two paths is followed. Nothing is repeated, so it is selection.' },
+              { type: 'mc', prompt: 'In a flowchart, the No exit of a diamond leads back up to an earlier box. What does this show?', options: ['Iteration, because steps are repeated', 'Sequence, because steps run in order', 'An error, because arrows only point down', 'The end of the algorithm'], answer: 0, why: 'Going back to an earlier box means the steps in between run again, and that is a loop.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'What is displayed?', code: 'SET n TO 20\nWHILE n > 6 DO\n    SET n TO n - 4\nEND WHILE\nIF n > 4 THEN\n    SEND "high" TO DISPLAY\nELSE\n    SEND n TO DISPLAY\nEND IF', expect: '4', why: 'n goes 20, 16, 12, 8, 4 and the loop stops. 4 is not greater than 4, so the ELSE part shows the value of n.' },
+            ],
+          },
+          {
+            code: '1.1.2b', pages: '13–14', title: 'Choosing between several results',
+            teach: [
+              'To choose between more than two results, put another `IF` inside the `ELSE` part of the first one. This is called **nested selection**.',
+              'The tests are made from the top down. The first one that is true wins, and the others are skipped.',
+              'So the order matters. If you test with `>=`, begin with the highest limit. If you begin with the lowest, a high value is caught too early.',
+              'Join two tests with `AND` if both must be true, or `OR` if one is enough.',
+              'Every `IF` needs its own `END IF`. Indent the lines inside, so that you can see which part they belong to.',
+            ],
+            example: {
+              text: 'A wind warning is Red from 60 km/h, Amber from 40 and Green below that. For 47: is 47 >= 60? No, so go to ELSE. Is 47 >= 40? Yes, so show Amber. If the 40 test came first, a wind of 75 would wrongly show Amber.',
+              lang: 'pseudo', code: 'RECEIVE wind FROM (INTEGER) KEYBOARD\nIF wind >= 60 THEN\n    SEND "Red" TO DISPLAY\nELSE\n    IF wind >= 40 THEN\n        SEND "Amber" TO DISPLAY\n    ELSE\n        SEND "Green" TO DISPLAY\n    END IF\nEND IF', inputs: ['47'], output: 'Amber',
+            },
+            tip: 'Check a value exactly on each limit, and one just below it. That is where most mistakes hide.',
+            questions: [
+              { type: 'trace', lang: 'pseudo', prompt: 'The programmer put the tests in the wrong order. What is displayed for a score of 85?', code: 'SET score TO 85\nIF score >= 50 THEN\n    SEND "Pass" TO DISPLAY\nELSE\n    IF score >= 80 THEN\n        SEND "Star" TO DISPLAY\n    ELSE\n        SEND "Retry" TO DISPLAY\n    END IF\nEND IF', expect: 'Pass', why: '85 is at least 50, so the first test is true and the Star test is never reached. The 80 test should come first.' },
+              { type: 'mc', prompt: 'Half-price tickets are for ages 5 to 15, including both 5 and 15. Which condition is right?', options: ['age > 5 AND age < 15', 'age >= 5 OR age <= 15', 'age > 4 AND age < 15', 'age >= 5 AND age <= 15'], answer: 3, why: 'Both limits must be included, so use >= and <=, and both tests must be true, so join them with AND. With OR, every age would pass.' },
+              { type: 'order', prompt: 'Children under 5 ride free and everyone else pays 3. Put the pseudocode in order, dealing with the under-fives first.', lines: ['IF age < 5 THEN', '    SEND "Free" TO DISPLAY', 'ELSE', '    SEND "Pay 3" TO DISPLAY', 'END IF'], why: 'The line under THEN runs when the condition is true, and the line under ELSE runs when it is false.' },
+            ],
+          },
+          {
+            code: '1.1.2c', pages: '13–14', title: 'Loops that start, change and stop',
+            teach: [
+              'A loop needs a starting value, a change on every pass and a condition that ends it. If nothing changes, it never stops. That is an **infinite loop**.',
+              '`FOR` repeats a known number of times. `FOR EACH` visits every item in a list. The first item of `marks` is `marks[0]`.',
+              '`WHILE` tests its condition before each pass, so the loop may not run at all.',
+              '`REPEAT … UNTIL` tests after each pass, so it always runs at least once. It stops when the condition becomes true.',
+              'Put an `IF` inside a loop to make a choice about each item.',
+            ],
+            example: {
+              text: 'Kai saves 15 a week for a game that costs 40. How many weeks? saved goes 15, 30, 45. After week 3 the condition saved >= 40 is true, so the loop stops. The number of weeks is not known at the start, so REPEAT … UNTIL fits better than FOR.',
+              lang: 'pseudo', code: 'SET saved TO 0\nSET weeks TO 0\nREPEAT\n    SET saved TO saved + 15\n    SET weeks TO weeks + 1\nUNTIL saved >= 40\nSEND weeks TO DISPLAY', output: '3',
+            },
+            questions: [
+              { type: 'order', prompt: 'The array marks already holds some test marks. Put the lines in order so that largest ends up holding the highest mark.', lines: ['SET largest TO marks[0]', 'FOR EACH mark FROM marks DO', '    IF mark > largest THEN', '        SET largest TO mark', '    END IF', 'END FOREACH'], why: 'Start with the first mark, then replace it only when a bigger one is found. The selection sits inside the iteration so every mark is compared.' },
+              { type: 'mc', prompt: 'An algorithm must ask for a PIN at least once and keep asking until the user enters 4821. Which structure fits best?', options: ['REPEAT … UNTIL pin <> 4821', 'IF pin <> 4821 THEN … END IF', 'REPEAT … UNTIL pin = 4821', 'WHILE pin = 4821 DO … END WHILE'], answer: 2, why: 'REPEAT…UNTIL tests its condition after the body, so the question is asked at least once and the loop ends when the condition becomes true.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'How many passes does this loop make? Type what is displayed.', code: 'SET n TO 10\nSET passes TO 0\nWHILE n < 10 DO\n    SET n TO n + 1\n    SET passes TO passes + 1\nEND WHILE\nSEND passes TO DISPLAY', expect: '0', why: 'WHILE tests first. 10 < 10 is false at the start, so the body never runs and passes stays at 0.' },
+              { type: 'mc', prompt: 'An algorithm sets n to 1. WHILE n < 10, it displays n. Nothing else is inside the loop. Why does it never stop?', options: ['The loop should start at 0', 'The value of n never changes', 'WHILE loops cannot count', 'n < 10 is false at the start'], answer: 1, why: 'n stays at 1, so n < 10 is always true. A line such as SET n TO n + 1 is needed inside the loop.' },
+            ],
+          },
+        ] },
+        { title: 'Checking and coding', ideas: [
+          {
+            code: '1.1.5', pages: '12–14', title: 'Finding errors with a trace table',
+            teach: [
+              'A **logic error** is a mistake in the plan. The algorithm runs, but the result is wrong.',
+              'A **trace table** helps you to find it. Give each variable its own column, and write a new row when a value changes.',
+              'Choose **test data** for which you know the right answer. Then look for the first row that is not what you expect.',
+              'Common causes are a wrong starting value, `<` where `<=` is needed, or a line inside a loop that belongs outside it.',
+              'After you correct it, trace it again. Try difficult data too, such as negative numbers.',
+            ],
+            table: { head: ['i', 'total'], rows: [['1', '1'], ['2', '3'], ['3', '6']] },
+            example: {
+              text: 'This algorithm should add 1 + 2 + 3 + 4 and show 10. It shows 6. The trace table has no row for i = 4, so the loop ends one pass too soon. Change TO 3 into TO 4 and trace again: the new last row is 4 and 10.',
+              lang: 'pseudo', code: 'SET total TO 0\nFOR i FROM 1 TO 3 DO\n    SET total TO total + i\nEND FOR\nSEND total TO DISPLAY', output: '6',
+            },
+            tip: 'If a question asks you to correct an error, write out the whole new line, not only the part you changed.',
+            questions: [
+              { type: 'mc', prompt: 'A loop should process indexes 0, 1, 2, 3. Which condition includes all four?', options: ['index < 3', 'index <= 3', 'index > 3', 'index == 3'], answer: 1, why: 'index <= 3 is true for 0 through 3, so no required item is skipped.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'This algorithm should add up all four numbers, but it contains a logic error. What does it actually display?', code: 'SET nums TO [4, 7, 2, 5]\nFOR i FROM 0 TO 3 DO\n    SET total TO 0\n    SET total TO total + nums[i]\nEND FOR\nSEND total TO DISPLAY', expect: '5', why: 'total is reset to 0 on every pass, so only the last number survives. Moving SET total TO 0 above the loop gives the correct answer, 18.' },
+              { type: 'mc', prompt: 'An algorithm should find the largest number in a list. It sets largest to 0, then replaces it whenever it meets a bigger number. Which test list reveals the error?', options: ['[5, 1, 3]', '[-3, 0, -1]', '[2, 2, 2]', '[-4, -9, -2]'], answer: 3, why: 'No item in [-4, -9, -2] is bigger than 0, so it outputs 0, which is not in the list. Starting with the first item fixes this.' },
+              { type: 'order', prompt: 'An algorithm gives the wrong answer. Put the steps for finding and fixing the error in order.', lines: ['Choose test data and work out the right answer by hand', 'Trace the algorithm with that data', 'Find the first row that is not what you expect', 'Correct the line that caused it', 'Trace again to check the correction'], why: 'You need the right answer before you can see where the trace goes wrong, and every correction has to be tested.' },
+            ],
+          },
+          {
+            code: '1.1.6', pages: '14', title: 'From pseudocode to Python',
+            teach: [
+              'To code an algorithm, rewrite each step in a **high-level language** such as Python without changing what it does.',
+              'Work down line by line. Match each input, calculation, decision, loop and output.',
+              'Python has no `END IF` or `END WHILE`. The spaces at the start of a line show what is inside.',
+              '`input()` always gives you text. Use `int(input())` when you need a whole number.',
+              'Python’s `range` stops before its second number. For `FOR i FROM 1 TO 5`, write `range(1, 6)`.',
+            ],
+            table: { head: ['Pseudocode', 'Python'], rows: [['RECEIVE n FROM (INTEGER) KEYBOARD', 'n = int(input())'], ['SET x TO x + 1', 'x = x + 1'], ['SEND x TO DISPLAY', 'print(x)'], ['IF x = 5 THEN', 'if x == 5:'], ['IF x <> 5 THEN', 'if x != 5:'], ['FOR i FROM 1 TO 5 DO', 'for i in range(1, 6):']] },
+            example: {
+              text: 'The plan: receive n, then for i from 1 to n, show i * n. In Python the loop must end at n + 1, because range leaves out its last number. With n = 3, i is 1, 2 and 3, so the program prints 3, 6 and 9.',
+              lang: 'python', code: 'n = int(input())\nfor i in range(1, n + 1):\n    print(i * n)', inputs: ['3'], output: '3\n6\n9',
+            },
+            tip: 'In Python, one = stores a value and two == compares values. Mixing them up is the most common slip.',
+            questions: [
+              { type: 'mc', prompt: 'When translating pseudocode into Python, what must stay the same?', options: ['What the algorithm does with each input', 'The exact symbols that are used', 'The names of all the variables', 'The number of lines of code'], answer: 0, why: 'The Python may look different, but it must give the same results as the pseudocode.' },
+              { type: 'mc', prompt: 'Which Python line repeats with exactly the same values of i as the pseudocode FOR i FROM 1 TO 5 DO?', options: ['for i in range(5):', 'for i in range(1, 5):', 'for i in range(1, 6):', 'for i in range(0, 6):'], answer: 2, why: 'The pseudocode loop includes 5, but Python’s range stops before its second number, so the end value must be 6.' },
+              { type: 'order', prompt: 'Pseudocode reads n, then uses a WHILE loop to display n and take 1 away until n reaches 0. After the loop it displays Go. Put the Python translation in order.', lines: ['n = int(input())', 'while n > 0:', '    print(n)', '    n = n - 1', 'print("Go")'], why: 'print(n) must come before the subtraction or the first number would be missed. The last line is not indented, so it runs once, after the loop.' },
+              { type: 'fill', prompt: 'The pseudocode says IF x = 5 THEN. Which symbol does Python need between x and 5?', accept: ['==', 'x == 5', '== 5', '= =', 'if x == 5:', 'double equals'], why: 'Python uses == to compare two values. A single = would try to store a value instead.' },
+            ],
+          },
+        ] },
+      ],
+      words: [
+        { term: 'construct', def: 'A basic building block of algorithms: sequence, selection or iteration.', code: '1.1.2', also: ['constructs'] },
+        { term: 'selection', def: 'Testing a condition to decide which steps will run.', code: '1.1.2' },
+        { term: 'iteration', def: 'Repeating a group of steps. Also called a loop.', code: '1.1.2' },
+        { term: 'condition', def: 'A test that is either true or false, such as age >= 18.', code: '1.1.2', also: ['conditions'] },
+        { term: 'nested selection', def: 'One IF placed inside another IF, to choose between more than two results.', code: '1.1.2b' },
+        { term: 'infinite loop', def: 'A loop that never ends because its stopping condition is never met.', code: '1.1.2c', also: ['infinite loops'] },
+        { term: 'logic error', def: 'A mistake in the plan of a program: it runs but gives the wrong result.', code: '1.1.5', also: ['logic errors'] },
+        { term: 'trace table', def: 'A table that records the value of each variable as an algorithm runs.', code: '1.1.5', also: ['trace tables'] },
+        { term: 'test data', def: 'Values chosen to check whether an algorithm gives the right results.', code: '1.1.5' },
+        { term: 'high-level language', def: 'A programming language with words and symbols that are easy for people to read, such as Python.', code: '1.1.6', also: ['high-level languages'] },
+      ],
+    },
+
+    // ───────────────────────── Chapter 3 ─────────────────────────
+    {
+      n: 3, title: 'Sorting and searching algorithms', page: 15, lastPage: 22,
+      goal: 'Carry out two sorts and two searches by hand, and choose the best one for a job.',
+      lessons: [
+        { title: 'Sorting a list', ideas: [
+          {
+            code: '1.1.8', pages: '15–17', title: 'Bubble sort',
+            teach: [
+              '**Bubble sort** compares neighbours in a list and swaps any pair that is in the wrong order.',
+              'One trip along the list is called a **pass**. When you sort smallest first, the largest item reaches the end in pass 1. In pass 2, the next largest gets to its place too.',
+              'Keep making passes until one pass has no swaps. Only then can the computer be sure that the list is sorted.',
+              'For **ascending order** (smallest first), swap when the left item is bigger. For **descending order** (largest first), swap when the left item is smaller.',
+              'Words are sorted in the same way, using alphabetical order.',
+            ],
+            table: { head: ['Pass', 'List afterwards', 'Swaps'], rows: [['Start', '5 1 4 2', '-'], ['1', '1 4 2 5', '3'], ['2', '1 2 4 5', '1'], ['3', '1 2 4 5', '0']] },
+            example: { text: 'Pass 1 on 5 1 4 2. Compare 5 and 1: swap, giving 1 5 4 2. Compare 5 and 4: swap, giving 1 4 5 2. Compare 5 and 2: swap, giving 1 4 2 5. The 5 has moved to the end. In pass 2, only 4 and 2 are swapped. Pass 3 has no swaps, so the sort stops.' },
+            tip: 'Show the list after every pass, and include the last pass with no swaps. It proves that the list is sorted.',
+            questions: [
+              { type: 'trace', lang: 'pseudo', prompt: 'This code makes one pass of a bubble sort. What is displayed? Type the digits with no spaces.', code: 'SET n TO [6, 2, 9, 4, 1]\nFOR i FROM 0 TO 3 DO\n    IF n[i] > n[i + 1] THEN\n        SET temp TO n[i]\n        SET n[i] TO n[i + 1]\n        SET n[i + 1] TO temp\n    END IF\nEND FOR\nSEND n[0] & n[1] & n[2] & n[3] & n[4] TO DISPLAY', expect: '26419', why: '6 swaps with 2, stays before 9, then 9 swaps with 4 and with 1. One pass only guarantees that the largest item has reached the end.' },
+              { type: 'fill', prompt: 'A bubble sort puts 7, 3, 5, 1 into ascending order. Write the list as it is after the first pass, with a space between the numbers.', accept: ['3 5 1 7', '3, 5, 1, 7', '3,5,1,7', '3517', '[3, 5, 1, 7]', '[3,5,1,7]'], why: '7 is swapped with 3, then with 5, then with 1. It moves all the way to the end, and the others keep their order.' },
+              { type: 'mc', prompt: 'How does a bubble sort know that the list is fully sorted?', options: ['It has made exactly two passes', 'The largest item is at the end', 'The first two items are in order', 'A whole pass had no swaps'], answer: 3, why: 'If every pair of neighbours was already in order, the whole list must be in order.' },
+              { type: 'fill', prompt: 'How many passes does a bubble sort need to put 2, 3, 1 into ascending order? Count the final pass that has no swaps.', accept: ['3', 'three', '3 passes', 'three passes'], why: 'Pass 1 gives 2 1 3, pass 2 gives 1 2 3, and pass 3 makes no swaps, which tells the computer to stop.' },
+            ],
+          },
+          {
+            code: '1.1.8b', pages: '18', title: 'Merge sort',
+            teach: [
+              '**Merge sort** splits a list in half again and again until each part has one item. Then it joins the parts back together in order.',
+              'A list with one item is already sorted, so that is where the splitting stops.',
+              'To merge two sorted lists, compare the first item of each and take the smaller. Repeat. When one list is empty, copy the rest of the other.',
+              'Breaking a problem into smaller problems, solving them and combining the answers is called **divide and conquer**.',
+              'When a method is used again on its own smaller parts, we call it **recursion**.',
+            ],
+            table: { head: ['Stage', 'Lists'], rows: [['Start', '9 4 6 2'], ['Split', '9 4 | 6 2'], ['Split', '9 | 4 | 6 | 2'], ['Merge', '4 9 | 2 6'], ['Merge', '2 4 6 9']] },
+            example: { text: 'Merge 3 8 11 with 5 6 20. Compare 3 and 5: take 3. Compare 8 and 5: take 5. Compare 8 and 6: take 6. Compare 8 and 20: take 8. Compare 11 and 20: take 11. Only 20 is left, so copy it. The result is 3 5 6 8 11 20.' },
+            tip: 'Write every split and every merge on its own line. Marks are given for the stages in the middle.',
+            questions: [
+              { type: 'order', prompt: 'A merge sort puts the list 8, 3, 5, 1 into ascending order. Put these stages in the order they happen.', lines: ['[8, 3, 5, 1]', '[8, 3]  [5, 1]', '[8]  [3]  [5]  [1]', '[3, 8]  [1, 5]', '[1, 3, 5, 8]'], why: 'The list is split until each part has one item. The parts are then merged in order, first into sorted pairs and then into the full list.' },
+              { type: 'fill', prompt: 'The sorted lists 2, 7, 9 and 3, 4, 10 are merged into ascending order. Which number is the fourth to be taken?', accept: ['7', 'seven'], why: 'The numbers are taken in the order 2, 3, 4, 7, 9, 10, so the fourth is 7.' },
+              { type: 'mc', prompt: 'Two sorted parts, [4, 9] and [1, 6], are about to be merged. Which two items are compared first?', options: ['4 and 9', '4 and 1', '9 and 6', '1 and 6'], answer: 1, why: 'Merging compares the first item of each part. The smaller one, 1, goes into the new list.' },
+              { type: 'mc', prompt: 'Why does a merge sort stop splitting when each part holds one item?', options: ['A single item is already in order', 'The computer has run out of memory', 'The two halves would be different sizes', 'All of the swaps have been made'], answer: 0, why: 'One item on its own cannot be out of order, so it is ready to be merged.' },
+            ],
+          },
+          {
+            code: '1.1.9', pages: '19', title: 'How efficient are the sorts?',
+            teach: [
+              'An algorithm’s **efficiency** is about how much work it does as the data grows: how many comparisons, how much time and how much memory.',
+              'Bubble sort is **brute force**. It repeats the same simple step with no shortcut. If the list is twice as long, it does about four times the work.',
+              'Merge sort does far fewer comparisons on a long list, but it needs extra memory for the parts.',
+              'On a short list you will not notice the difference, and bubble sort is easier to code. If the list is already sorted, it can stop after one pass.',
+              'Support a claim with evidence: count the operations or measure the time on the same test data.',
+            ],
+            table: { head: ['Items', 'Bubble sort', 'Merge sort'], rows: [['8', '28', '17'], ['64', '2,016', '321'], ['1,024', '523,776', '9,217']] },
+            example: { text: 'The table shows the most comparisons each sort could need. Look at 8 items. Bubble sort makes 7 comparisons in its first pass, then 6, 5, 4, 3, 2 and 1 if it leaves out the items already in place: 28 in total. Merge sort needs 4 to make sorted pairs, up to 6 to make two fours and up to 7 for the last merge: 17.' },
+            tip: '“Merge sort is faster” is only half an answer. Add when (on long lists) and why (fewer comparisons).',
+            questions: [
+              { type: 'mc', prompt: 'What is needed to justify a claim that one algorithm is faster?', options: ['A count of the lines in each program', 'A clear flowchart of each algorithm', 'Results from tests with the same data', 'The name of the language each one uses'], answer: 2, why: 'Count the operations or measure the time for both on the same data. Then the numbers support the claim.' },
+              { type: 'mc', prompt: 'Bubble sort A always makes 4 passes on 5 items. Bubble sort B stops after any pass with no swaps. Both sort into ascending order. For which list does B save the most work?', options: ['[1, 2, 3, 4, 5]', '[5, 4, 3, 2, 1]', '[2, 3, 4, 5, 1]', '[3, 1, 5, 2, 4]'], answer: 0, why: 'A sorted list needs no swaps, so B stops after one pass. In [2, 3, 4, 5, 1] the 1 moves only one place left per pass, so B still needs 4.' },
+              { type: 'fill', prompt: 'How many comparisons does a bubble sort make in its first pass through 20 items?', accept: ['19', 'nineteen'], why: 'It compares neighbours, and 20 items have 19 neighbouring pairs.' },
+              { type: 'mc', prompt: 'A small device has very little memory and must sort 12 readings. What is an advantage of bubble sort here?', options: ['It makes fewer comparisons on every list', 'It needs a sorted list to begin with', 'It splits the list into halves', 'It needs no extra memory for parts of the list'], answer: 3, why: 'Bubble sort swaps items inside the same list. With only 12 items, its extra comparisons hardly matter.' },
+            ],
+          },
+        ] },
+        { title: 'Searching and choosing', ideas: [
+          {
+            code: '1.1.8c', pages: '19–20', title: 'Linear search',
+            teach: [
+              '**Linear search** looks at each item in turn, starting with the first, until it finds the target or reaches the end.',
+              'The list can be in any order. This is its main advantage.',
+              'It must be able to report that the item is not there. It only knows this after it has checked every item.',
+              'The **best case** is that the target is first: one comparison. The **worst case** is that it is last or missing: as many comparisons as there are items.',
+              'A variable such as `found` can record whether the target has turned up. Then the loop can stop early.',
+            ],
+            example: {
+              text: 'Find M9 in a list of bike codes. Index 0 is B7: no match. Index 1 is K2: no match. Index 2 is M9: match, so found becomes TRUE and the loop stops. D4 is never checked. That took 3 comparisons.',
+              lang: 'pseudo', code: 'SET bikes TO ["B7", "K2", "M9", "D4"]\nSET i TO 0\nSET found TO FALSE\nWHILE i < LENGTH(bikes) AND found = FALSE DO\n    IF bikes[i] = "M9" THEN\n        SET found TO TRUE\n    ELSE\n        SET i TO i + 1\n    END IF\nEND WHILE\nIF found = TRUE THEN\n    SEND "Found at index " & i TO DISPLAY\nELSE\n    SEND "Not found" TO DISPLAY\nEND IF', output: 'Found at index 2',
+            },
+            questions: [
+              { type: 'fill', prompt: 'A linear search looks for 31 in the list 12, 45, 7, 31, 20. How many items does it compare with 31 before it stops?', accept: ['4', 'four'], why: 'It checks 12, 45, 7 and then 31. The match itself counts as a comparison.' },
+              { type: 'order', prompt: 'Put the steps of a linear search in order. Deal with a match before you deal with a miss.', lines: ['Start at the first item', 'Compare the item with the target', 'If they match, stop and report its position', 'If they do not match, move to the next item', 'If no items are left, report that it was not found'], why: 'Each item is compared before the search moves on. “Not found” can only be reported after the last item.' },
+              { type: 'mc', prompt: 'A linear search looks through 60 names for one that is not in the list. How many comparisons does it make?', options: ['1', '6', '60', '30'], answer: 2, why: 'A missing item is a worst case: every one of the 60 names has to be checked before the answer is known.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'The program searches for 8 and counts its checks. What is displayed?', code: 'SET list TO [5, 3, 8, 1, 8]\nSET i TO 0\nSET checks TO 1\nWHILE list[i] <> 8 DO\n    SET i TO i + 1\n    SET checks TO checks + 1\nEND WHILE\nSEND checks TO DISPLAY', expect: '3', why: 'It checks 5, 3 and 8 and stops at the first match, so the second 8 is never reached.' },
+            ],
+          },
+          {
+            code: '1.1.8d', pages: '20–21', title: 'Binary search',
+            teach: [
+              '**Binary search** finds an item in a sorted list by checking the middle item, then throwing away the half that cannot hold the target.',
+              'If the middle item (the **median**) is the target, stop. If it is too high, keep only the items to its left. If it is too low, keep only the items to its right. Then repeat.',
+              'The search ends when the target is found or no items are left.',
+              'The list must be sorted. If it is not, you could throw away the half that holds the target.',
+              'An even number of items has two in the middle. Your book takes the right-hand one. Choose one rule and use it every time.',
+            ],
+            table: { head: ['Check', 'Items left', 'Middle', 'Next'], rows: [['1', '5 12 18 23 31 40 47 55 64 80', '40', 'Too low: go right'], ['2', '47 55 64 80', '64', 'Too high: go left'], ['3', '47 55', '55', 'Too high: go left'], ['4', '47', '47', 'Found']] },
+            example: { text: 'The table looks for 47 in ten sorted numbers. The middle pair is 31 and 40, so we take the right-hand one, 40. It is lower than 47, so the first six items can go. The middle pair is now 55 and 64: take 64, too high. Next is 55, too high. Only 47 is left and it matches. That is 4 checks.' },
+            tip: 'In the exam, write the middle item and the part of the list you keep at every step.',
+            questions: [
+              { type: 'mc', prompt: 'Which algorithm finds an item by halving a sorted list again and again?', options: ['Linear search', 'Binary search', 'Bubble sort', 'Merge sort'], answer: 1, why: 'Binary search uses order to eliminate about half the remaining items each step.' },
+              { type: 'mc', prompt: 'Which condition must be true before binary search is used?', options: ['The data must contain only numbers', 'The list must have an even length', 'The target must be first', 'The data must be sorted'], answer: 3, why: 'Binary search discards half the remaining range based on order, so the collection must be sorted.' },
+              { type: 'order', prompt: 'A binary search looks for 30 in the list 4, 9, 15, 22, 30, 41, 58. Put the numbers it checks in order.', lines: ['22', '41', '30'], why: '22 is the middle of all seven and is too low. The middle of 30, 41, 58 is 41, which is too high. Only 30 is left.' },
+              { type: 'fill', prompt: 'A binary search looks for 15 in the list 4, 9, 15, 22, 30, 41, 58. How many items does it check, counting the match?', accept: ['3', 'three'], why: 'It checks 22 (too high), then 9, the middle of 4, 9, 15 (too low), and then 15.' },
+            ],
+          },
+          {
+            code: '1.1.9b', pages: '21–22', title: 'Comparing the two searches',
+            teach: [
+              'Each check in a binary search removes about half of the items, so even a huge list needs very few checks.',
+              'To find its worst case, keep halving the number of items and rounding down until you reach 1. Then count the numbers you wrote.',
+              'A linear search of 200 items needs up to 200 checks. If the target is in the list, the average is about 100.',
+              'Linear search can still win. If the target is one of the first items, it may be found in one or two checks.',
+              'So test both with several targets: one near the start, one near the end and one that is missing.',
+            ],
+            table: { head: ['Items', 'Linear, worst case', 'Binary, worst case'], rows: [['15', '15', '4'], ['200', '200', '8'], ['5,000', '5,000', '13'], ['1,000,000', '1,000,000', '20']] },
+            example: { text: 'Worst case of a binary search on 200 items: 200, 100, 50, 25, 12, 6, 3, 1. That is 8 numbers, so at most 8 checks are needed. A linear search may need all 200. If the list doubles to 400 items, the linear search may need 200 more checks, but the binary search needs only one more.' },
+            tip: 'Programs often find the middle with (low + high) // 2. This rounds down, so it takes the left-hand item of a middle pair.',
+            questions: [
+              { type: 'trace', lang: 'python', prompt: 'This binary search counts how many items it checks. What does it print?', code: 'data = [3, 8, 12, 17, 21, 30, 34, 41, 50]\ntarget = 30\nlow = 0\nhigh = 8\nchecks = 0\nfound = False\nwhile low <= high and not found:\n    mid = (low + high) // 2\n    checks = checks + 1\n    if data[mid] == target:\n        found = True\n    elif data[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1\nprint(checks)', expect: '3', why: 'It checks index 4 (21), then index 6 (34), then index 5 (30). A linear search from the start would have needed 6 checks for the same item.' },
+              { type: 'fill', prompt: 'A sorted list holds 63 items. What is the largest number of checks a binary search could need?', accept: ['6', 'six'], why: 'Halve and round down: 63, 31, 15, 7, 3, 1. That is 6 numbers, so 6 checks at most.' },
+              { type: 'mc', prompt: 'For which target would a linear search of a long sorted list beat a binary search?', options: ['The first item in the list', 'The middle item in the list', 'The last item in the list', 'An item that is missing'], answer: 0, why: 'A linear search finds the first item in one check. A binary search starts in the middle and needs several checks to get there.' },
+              { type: 'mc', prompt: 'A sorted list grows from 500 to 1,000 items. What happens to the worst case of a binary search?', options: ['It needs twice as many checks', 'It needs 500 more checks', 'It needs one more check', 'It needs ten more checks'], answer: 2, why: 'One check halves 1,000 items to 500, and from there the work is the same as before.' },
+            ],
+          },
+          {
+            code: '1.1.7', pages: '22', title: 'Choosing the right algorithm',
+            teach: [
+              'No algorithm is best for every job. The right choice depends on the data and on what you will do with it.',
+              'Ask: Is the data sorted? How many items are there? How often will I search? Is memory short?',
+              'If a list is unsorted and you search it once, use a linear search. If you will search a large list many times, sort it once and then use binary search.',
+              'For a short list, a simple algorithm is good enough. For a long list, use merge sort.',
+              'The values matter too. If they are small whole numbers, you can use them as array indexes: a vote for option 2 adds 1 to `counts[2]`, with no searching.',
+            ],
+            table: { head: ['Situation', 'Good choice'], rows: [['Unsorted list, one search', 'Linear search'], ['Large sorted list, many searches', 'Binary search'], ['Short list to sort', 'Bubble sort'], ['Long list to sort', 'Merge sort']] },
+            example: { text: 'A gym has 8,000 card numbers in sorted order and looks up 2,000 cards a day. A linear search needs about 4,000 checks for each card: 8 million a day. A binary search needs at most 13 checks for each card: 26,000 a day. The data is sorted and searched often, so binary search is the clear choice.' },
+            questions: [
+              { type: 'mc', prompt: 'A list of 500 names is in no particular order. It will be searched once and then deleted. Which approach is sure to work and takes the least work?', options: ['Binary search of the list as it is', 'Linear search of the list as it is', 'Bubble sort, then a binary search', 'Merge sort, then a binary search'], answer: 1, why: 'Binary search needs sorted data, and sorting 500 names takes more work than checking them once. Sorting pays off when you search many times.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'Each vote is a number from 0 to 3. What is displayed? Type the digits with no spaces.', code: 'SET votes TO [2, 0, 2, 3, 0, 2]\nSET counts TO [0, 0, 0, 0]\nFOR EACH v FROM votes DO\n    SET counts[v] TO counts[v] + 1\nEND FOREACH\nSEND counts[0] & counts[1] & counts[2] & counts[3] TO DISPLAY', expect: '2031', why: 'Each vote is used as an index, so counts[v] tallies that value: two 0s, no 1s, three 2s and one 3. This works because the votes are small whole numbers.' },
+              { type: 'fill', prompt: 'A computer with plenty of memory must sort 300,000 house prices that are in random order. Which is the better choice, bubble sort or merge sort?', accept: ['merge sort', 'merge', 'mergesort', 'a merge sort'], why: 'On a long list, merge sort needs far fewer comparisons, and here its extra memory is not a problem.' },
+              { type: 'mc', prompt: 'A dictionary app has 90,000 words in alphabetical order and is used all day. Which search suits it best, and why?', options: ['Linear, because the words are in order', 'Linear, because the list is very long', 'Binary, because words are not numbers', 'Binary, because the list is sorted and long'], answer: 3, why: 'The list is already sorted, so binary search can be used at once, and on a long list it saves thousands of checks each time.' },
+            ],
+          },
+        ] },
+      ],
+      words: [
+        { term: 'bubble sort', def: 'A sort that compares neighbours and swaps them if needed, pass after pass, until a pass has no swaps.', code: '1.1.8' },
+        { term: 'pass', def: 'One complete trip through a list from start to end.', code: '1.1.8', also: ['passes'] },
+        { term: 'ascending order', def: 'Smallest first, going up: 2, 5, 9. For words, A to Z.', code: '1.1.8' },
+        { term: 'descending order', def: 'Largest first, going down: 9, 5, 2. For words, Z to A.', code: '1.1.8' },
+        { term: 'merge sort', def: 'A sort that splits a list into single items and then joins them back together in order.', code: '1.1.8b' },
+        { term: 'divide and conquer', def: 'Breaking a problem into smaller ones, solving those and combining the answers.', code: '1.1.8b' },
+        { term: 'recursion', def: 'Using a method again on smaller parts made by the same method.', code: '1.1.8b' },
+        { term: 'efficiency', def: 'How little time, memory and work an algorithm needs to do its job.', code: '1.1.9' },
+        { term: 'brute force', def: 'Solving a problem by doing all of the simple work, with no clever shortcut.', code: '1.1.9' },
+        { term: 'linear search', def: 'Checking each item in turn from the start until the target is found or the list ends.', code: '1.1.8c' },
+        { term: 'best case', def: 'The input that makes an algorithm do the least work.', code: '1.1.8c' },
+        { term: 'worst case', def: 'The input that makes an algorithm do the most work.', code: '1.1.8c' },
+        { term: 'binary search', def: 'Checking the middle of a sorted list and keeping only the half that could hold the target, again and again.', code: '1.1.8d' },
+        { term: 'median', def: 'The middle item of a list that is in order.', code: '1.1.8d' },
+      ],
+    },
+
+    // ───────────────────────── Chapter 4 ─────────────────────────
+    {
+      n: 4, title: 'Decomposition and abstraction', page: 23, lastPage: 28,
+      goal: 'Break a problem into parts, keep only what matters and plan the program.',
+      lessons: [
+        { title: 'Thinking like a computer scientist', ideas: [
+          {
+            code: '1.2.2', pages: '23–24', title: 'Decomposition: one job at a time',
+            teach: [
+              '**Decomposition** means splitting a big problem into smaller problems that you can solve one at a time.',
+              'It is part of **computational thinking**: describing a problem and its solution so clearly that a computer could carry it out.',
+              'Give each part one clear job. Write down what data it needs and what it gives back.',
+              'This helps in several ways. Different people can work at the same time, each part can be tested alone, errors are easier to find, and a part can be used again elsewhere.',
+              'When every part works, join them and test the whole program.',
+            ],
+            example: { text: 'A library wants to charge for late books. Split it up: 1. Read the list of loans. 2. Work out how many days late each book is. 3. Turn days into a charge. 4. Write a message. 5. Send it. Part 3 needs a number of days and gives back an amount of money. You can test it with 0, 1 and 30 days before the other parts exist.' },
+            tip: 'If you are asked for benefits of decomposition, link each one to the team or to the testing in the question.',
+            questions: [
+              { type: 'mc', prompt: 'Why decompose a large problem?', options: ['To manage and test smaller, clearly defined tasks', 'To make every part depend on every other part', 'To remove the need for algorithms', 'To guarantee a program has no errors'], answer: 0, why: 'Smaller, well-defined parts are easier to reason about, develop and test.' },
+              { type: 'order', prompt: 'A results program is split into sub-problems. Put them in order so that each one has the data it needs from the one before.', lines: ['Read every student’s marks from a file', 'Add up each student’s marks to get a total', 'Convert each total into a grade', 'Count how many students got each grade', 'Display the grade counts as a table'], why: 'Each sub-problem’s output is the next one’s input: marks, totals, grades, counts, table. Spotting this helps you join the parts correctly.' },
+              { type: 'mc', prompt: 'A four-in-a-row game is split into sub-problems. One of them decides whether red has won. Which data does it need?', options: ['The names of both players', 'The number of games played', 'The column yellow will choose next', 'The colours now on the grid'], answer: 3, why: 'A win depends only on where the counters are. Working out exactly what each sub-problem needs keeps it independent and easy to test.' },
+              { type: 'fill', prompt: 'A team splits “make a weather app” into “get the data”, “draw the map” and “send alerts”. What is this kind of splitting called?', accept: ['decomposition', 'decomposing', 'decompose', 'problem decomposition'], why: 'Each part is a smaller problem with one job, which is exactly what decomposition produces.' },
+            ],
+          },
+          {
+            code: '1.2.3', pages: '24–25', title: 'Abstraction: keep only what matters',
+            teach: [
+              '**Abstraction** means keeping the details that matter for your purpose and leaving out the rest.',
+              'The result is a **model**: a simpler version of something real.',
+              'Test each detail with a question: if this changed, would my answer change? If yes, keep it. If no, leave it out.',
+              'The purpose decides what matters. A driver’s map needs roads and one-way streets. A walker’s map of the same town needs footpaths and hills.',
+              'If you leave out too much, the answers will be wrong. If you keep too much, the model is slow and hard to build.',
+            ],
+            example: { text: 'How long will it take to print the school magazine? Keep the number of pages (24), the number of copies (300) and the printer speed (60 pages a minute). Leave out the paper colour and the names of the writers, because they do not change the time. 24 × 300 = 7,200 pages, and 7,200 ÷ 60 = 120 minutes.' },
+            questions: [
+              { type: 'mc', prompt: 'Which detail should a journey-planning model usually omit?', options: ['Stop order', 'Arrival time', 'Seat fabric colour', 'Route identifier'], answer: 2, why: 'Seat fabric is unrelated to calculating a journey, so it adds irrelevant detail.' },
+              { type: 'mc', prompt: 'A train map shows stations in the right order but not the real distances between them. Why is it a poor model for choosing which two stations are quickest to walk between?', options: ['It leaves out a detail this task needs', 'It includes too many details to be useful', 'It lists the stations in the wrong order', 'It is not an abstraction of the railway'], answer: 0, why: 'Leaving out distance is fine for planning a train journey but not for planning a walk. Whether a detail is relevant depends on the purpose.' },
+              { type: 'mc', prompt: 'A school wants a computer model to estimate how long it takes everyone to leave in a fire drill. Which detail must the model keep?', options: ['The colour of the walls', 'The width of the exit doors', 'The names of the teachers', 'The subject taught in each room'], answer: 1, why: 'Door width limits how many people can leave each minute, so it changes the answer. The other details could change without affecting the time.' },
+              { type: 'fill', prompt: 'A programmer leaves out the brand and colour of the cars in a car park model because they do not affect the number of free spaces. What is this called?', accept: ['abstraction', 'abstracting', 'using abstraction', 'an abstraction'], why: 'Leaving out details that cannot change the answer is abstraction. It keeps the model small and clear.' },
+            ],
+          },
+          {
+            code: '1.2.3b', pages: '25–27', title: 'Levels of abstraction and subprograms',
+            teach: [
+              'You can use many things without knowing how they work inside. The detail is still there, but it is hidden.',
+              'A high **level of abstraction** shows very little detail. To use `print("Hi")`, you do not need to know how the screen is lit.',
+              'Python is a high-level language, so it is a long way from the 1s and 0s that a processor runs. A **translator** turns your code into them.',
+              'Designers begin at a high level, such as “mark the quiz”, and add more detail at each lower level.',
+              'A **subprogram** is a named block of code that does one job. Once it works, you call it by name and stop thinking about its inside.',
+            ],
+            example: {
+              text: 'The main program only says late_fee(3). How the fee is worked out is hidden inside the subprogram. If the library changes the price per day, one line changes and every call still works.',
+              lang: 'python', code: 'def late_fee(days):\n    return days * 20\n\nprint(late_fee(3))', output: '60',
+            },
+            questions: [
+              { type: 'order', prompt: 'Put these descriptions of one task in order, from the highest level of abstraction (least detail) to the lowest (most detail).', lines: ['Run the quiz', 'Mark one answer', 'Compare the letter typed with the correct letter', 'Compare the binary codes of the two letters'], why: 'Each line opens up one part of the line above it, until we reach the bits that the processor works with.' },
+              { type: 'mc', prompt: 'Why is calling a subprogram an example of abstraction?', options: ['It makes the program run without a processor', 'It repeats the same code in many places', 'You can use it without thinking about how it works', 'It shows every detail of the calculation'], answer: 2, why: 'The name says what the subprogram does. The steps inside are hidden from the person who calls it.' },
+              { type: 'trace', lang: 'python', prompt: 'What does this program print?', code: 'def area(w, h):\n    return w * h\n\nprint(area(5, 4) + area(2, 3))', expect: '26', why: 'area(5, 4) gives 20 and area(2, 3) gives 6. One subprogram is used twice, and the results are added.' },
+              { type: 'mc', prompt: 'Which of these is at the lowest level of abstraction?', options: ['A sentence that describes the task', 'The 1s and 0s that the processor runs', 'A Python program', 'A flowchart of the main steps'], answer: 1, why: 'The 1s and 0s contain every detail and hide nothing. The other three leave details out.' },
+            ],
+          },
+        ] },
+        { title: 'From problem to program', ideas: [
+          {
+            code: '1.2.1', pages: '25–26', title: 'Inputs, processing, outputs and start values', figure: 'ipo',
+            teach: [
+              'Before you design a program, find out exactly what it has to do. These facts are its **requirements**.',
+              'List the inputs (data that goes in), the processing (calculations and decisions) and the outputs (what the user gets).',
+              'Then plan the **initialisation**: the value each variable has at the start. A running total starts at 0. A running product starts at 1, because anything times 0 is 0.',
+              'Read the wording slowly. Phrases such as “at least”, “up to” and “part of an hour” are rules that the processing must follow.',
+              'Choose test data now, and work out the results you expect.',
+            ],
+            table: { head: ['Part', 'Swimming pool prices'], rows: [['Input', 'Number of people'], ['Initialisation', 'Price for one person = 4'], ['Processing', 'People × 4, then take off 3 if there are 5 or more'], ['Output', 'Total to pay']] },
+            example: { text: 'A pool charges £4 a person, with £3 off for groups of 5 or more. Test the plan at the edge of the rule. For 4 people: 4 × 4 = £16. For 5 people: 5 × 4 = 20, minus 3 = £17. For 6 people: 24 - 3 = £21. If the program gives £20 for 5 people, the condition was written as > 5 when it should be >= 5.' },
+            questions: [
+              { type: 'mc', prompt: 'In IPO analysis, which part describes calculations and decisions?', options: ['Input', 'Processing', 'Output', 'Initialisation only'], answer: 1, why: 'Processing is the work performed on inputs to produce the required output.' },
+              { type: 'mc', prompt: 'A car park charges £2 for each hour or part of an hour, up to a maximum of £12. Which charge should a program output for a stay of 4 hours 10 minutes?', options: ['£10.00', '£8.33', '£8.00', '£12.00'], answer: 0, why: 'The extra 10 minutes count as a whole hour, so 5 × £2 = £10. Rounding up is a processing rule you must find before designing the solution.' },
+              { type: 'fill', prompt: 'A program multiplies together five numbers typed by the user, keeping a running product. To which value must the product be initialised before the first number is used?', accept: ['1', 'one'], why: 'Multiplying by 1 changes nothing, so the first number is kept. If the product started at 0, every later result would also be 0.' },
+              { type: 'order', prompt: 'A program asks for five prices and shows their total. Put its parts in the order they happen.', lines: ['Initialisation: set total to 0', 'Input: read the next price', 'Processing: add the price to total', 'Output: show total after the fifth price'], why: 'total needs a start value before anything can be added to it. Input and processing repeat five times, and the output comes last.' },
+            ],
+          },
+          {
+            code: '1.2.4', pages: '25–28', title: 'Programming a model of the real world',
+            teach: [
+              'To program a model, turn the details you kept into data (variables and lists) and rules (calculations and conditions).',
+              'A **simulation** is a program that acts out a real situation. It is cheaper and safer than trying the real thing, and you can change the values and run it again.',
+              'For chance, use a random number. `RANDOM(n)` gives a whole number from 0 to n, so `RANDOM(1)` can stand for the two sides of a coin.',
+              'Say what your model leaves out. This tells people when they can trust it.',
+              'Check the results against real measurements and improve the rules if they do not match.',
+            ],
+            example: {
+              text: 'A phone loses about 12% of its battery in each hour of use. How many hours until it is at 20% or less? The model keeps two facts: the charge and the loss per hour. It goes 100, 88, 76, 64, 52, 40, 28, 16, which is 7 hours. It leaves out screen brightness and the age of the battery.',
+              lang: 'pseudo', code: 'SET battery TO 100\nSET hours TO 0\nWHILE battery > 20 DO\n    SET battery TO battery - 12\n    SET hours TO hours + 1\nEND WHILE\nSEND hours TO DISPLAY', output: '7',
+            },
+            questions: [
+              { type: 'mc', prompt: 'What should a programmer do when turning a model into a program?', options: ['Include every detail of the real thing', 'Add extra rules so that it looks clever', 'Avoid using any numbers from real life', 'Keep what matters and say what is left out'], answer: 3, why: 'A useful model has the details its purpose needs. Saying what is missing tells people when they can trust it.' },
+              { type: 'trace', lang: 'python', prompt: 'This program models a lift in a building with floors 0 to 3. U means up and D means down. What does it print?', code: 'floor = 0\nfor move in "UUDUUUD":\n    if move == "U" and floor < 3:\n        floor = floor + 1\n    elif move == "D" and floor > 0:\n        floor = floor - 1\nprint(floor)', expect: '2', why: 'The floors are 1, 2, 1, 2, 3, 3, 2. One U is ignored because the model includes the rule that the lift cannot go above floor 3.' },
+              { type: 'trace', lang: 'pseudo', prompt: 'This program models a hot drink cooling in a room. What is displayed?', code: 'SET temp TO 90\nSET room TO 20\nSET minutes TO 0\nWHILE temp > 30 DO\n    SET temp TO temp - (temp - room) DIV 2\n    SET minutes TO minutes + 1\nEND WHILE\nSEND minutes TO DISPLAY', expect: '3', why: 'temp goes 90, 55, 38, 29, so the loop runs 3 times. The model keeps drink and room temperature and leaves out details such as the cup.' },
+              { type: 'mc', prompt: 'A program draws a raffle ticket numbered 1 to 20. Which expression gives every number from 1 to 20 a chance?', options: ['RANDOM(20)', 'RANDOM(20) + 1', 'RANDOM(19) + 1', 'RANDOM(1) + 20'], answer: 2, why: 'RANDOM(19) gives 0 to 19. Adding 1 moves the range to 1 to 20.' },
+            ],
+          },
+        ] },
+      ],
+      words: [
+        { term: 'decomposition', def: 'Splitting a big problem into smaller problems that can be solved one at a time.', code: '1.2.2' },
+        { term: 'computational thinking', def: 'Describing a problem and its solution so clearly that a computer could carry it out.', code: '1.2.2' },
+        { term: 'abstraction', def: 'Keeping the details that matter for a purpose and leaving out or hiding the rest.', code: '1.2.3' },
+        { term: 'model', def: 'A simpler version of something real that keeps only the important details.', code: '1.2.3', also: ['models'] },
+        { term: 'level of abstraction', def: 'How much detail is shown. A high level shows little detail and a low level shows a lot.', code: '1.2.3b', also: ['levels of abstraction'] },
+        { term: 'translator', def: 'Software that turns program code into the 1s and 0s a processor can run.', code: '1.2.3b' },
+        { term: 'subprogram', def: 'A named block of code that does one job and can be called whenever it is needed.', code: '1.2.3b', also: ['subprograms'] },
+        { term: 'requirements', def: 'The list of what a program must do and the rules it must follow.', code: '1.2.1' },
+        { term: 'initialisation', def: 'Giving variables their starting values before the main work begins.', code: '1.2.1' },
+        { term: 'simulation', def: 'A program that acts out a real situation so that you can see what would happen.', code: '1.2.4', also: ['simulations'] },
+      ],
+    },
+  ],
+
+  quiz: [
+    { idea: '1.1.8', type: 'fill', prompt: 'A bubble sort puts 9, 4, 7, 2, 5 into ascending order. Write the list as it is after the second pass, with a space between the numbers.', accept: ['4 2 5 7 9', '4, 2, 5, 7, 9', '4,2,5,7,9', '42579', '[4, 2, 5, 7, 9]', '[4,2,5,7,9]'], why: 'Pass 1 gives 4 7 2 5 9. Pass 2 leaves 4 and 7, then moves 7 past 2 and 5, giving 4 2 5 7 9.' },
+    { idea: '1.1.4', type: 'trace', lang: 'pseudo', prompt: 'What is displayed?', code: 'SET n TO 472\nSET result TO 0\nWHILE n > 0 DO\n    SET result TO result * 10 + n MOD 10\n    SET n TO n DIV 10\nEND WHILE\nSEND result TO DISPLAY', expect: '274', why: 'MOD 10 takes the last digit and DIV 10 removes it. result goes 2, 27, 274, so the digits are reversed.' },
+    { idea: '1.1.3', type: 'mc', prompt: 'An algorithm sets best to the first item in a list of race times. For each time, if it is lower than best, best is set to that time. At the end best is displayed. What is its purpose?', options: ['To sort the times into order', 'To count the fast times', 'To find the lowest time', 'To work out the average time'], answer: 2, why: 'best is replaced only by a lower time, so after the whole list it must hold the lowest one.' },
+    { idea: '1.1.8d', type: 'fill', prompt: 'A binary search of 15 sorted items checks item 8 (too high), item 4 (too low) and item 6 (too low). Which item number is checked next?', accept: ['7', 'seven', 'item 7', '7th'], why: 'The target comes after item 6 and before item 8, so only item 7 is left.' },
+    { idea: '1.1.5', type: 'trace', lang: 'pseudo', prompt: 'This algorithm should count the marks of 50 or more, but it has a logic error. What does it actually display?', code: 'SET marks TO [50, 72, 49, 50, 88]\nSET count TO 0\nFOR EACH mark FROM marks DO\n    IF mark > 50 THEN\n        SET count TO count + 1\n    END IF\nEND FOREACH\nSEND count TO DISPLAY', expect: '2', why: 'Only 72 and 88 are above 50. The two marks of exactly 50 are missed, so the condition should be mark >= 50, which gives 4.' },
+    { idea: '1.1.8b', type: 'order', prompt: 'A merge sort puts 5, 9, 2, 7 into descending order. Put the stages in order.', lines: ['[5, 9, 2, 7]', '[5, 9]  [2, 7]', '[5]  [9]  [2]  [7]', '[9, 5]  [7, 2]', '[9, 7, 5, 2]'], why: 'Splitting is the same for either order. When merging for descending order, the larger first item is taken each time.' },
+    { idea: '1.1.7', type: 'mc', prompt: 'A shop has 50,000 product codes. Staff look up codes thousands of times a day and add about three new products a week. Which plan does the least work?', options: ['Keep the list sorted and use binary search', 'Leave the list unsorted and use linear search', 'Bubble sort the list before every search', 'Leave the list unsorted and use binary search'], answer: 0, why: 'Three new items a week are easy to put in the right place, and binary search then saves thousands of checks on every lookup.' },
+    { idea: '1.1.6', type: 'order', prompt: 'Put the Python lines in order so that the program counts the even numbers in the list numbers and prints the count once.', lines: ['count = 0', 'for n in numbers:', '    if n % 2 == 0:', '        count = count + 1', 'print(count)'], why: 'The counter needs its start value before the loop. The indentation shows that the addition belongs to the if, and the last line runs after the loop.' },
+    { idea: '1.2.1', type: 'fill', prompt: 'A taxi costs £3 plus £2 for each kilometre or part of a kilometre. What should the program output, in pounds, for a trip of 6.3 km?', accept: ['17', '£17', '17.00', '£17.00', '17 pounds', 'seventeen'], why: '6.3 km counts as 7 km, because part of a kilometre is charged in full. 3 + 7 × 2 = 17.' },
+    { idea: '1.2.3', type: 'mc', prompt: 'A shop models its checkout queue to decide how many tills to open. Which detail can the model safely leave out?', options: ['How many customers arrive each minute', 'How many items each customer buys', 'How long it takes to scan one item', 'Which brand of milk each customer buys'], answer: 3, why: 'The brand does not change how long a customer takes, so the answer is the same without it. The other three all affect the waiting time.' },
+    { idea: '1.1.2c', type: 'trace', lang: 'pseudo', prompt: 'What is displayed?', code: 'SET n TO 50\nREPEAT\n    SET n TO n - 5\nUNTIL n < 100\nSEND n TO DISPLAY', expect: '45', why: 'REPEAT … UNTIL tests after the body. One pass takes n to 45, then 45 < 100 is true and the loop stops.' },
+    { idea: '1.1.9', type: 'mc', prompt: 'A program sorts 20 test records instantly, but takes many minutes with 100,000 real records. Which explanation is most likely?', options: ['It uses merge sort, which cannot sort long lists', 'It uses bubble sort, so its work grows faster than the list', 'It uses binary search on data that is not sorted', 'It uses linear search, which only works on short lists'], answer: 1, why: 'In a bubble sort, twice the items means about four times the comparisons. Testing with only 20 records did not reveal this.' },
+  ],
+};

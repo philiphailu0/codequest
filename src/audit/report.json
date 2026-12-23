@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-23T08:59:08.761Z",
+  "ok": true,
+  "specOutcomes": 89,
+  "course": {
+    "chapters": 29,
+    "lessons": 65,
+    "ideas": 208,
+    "outcomesCovered": 89,
+    "keyWords": 342,
+    "questions": 879,
+    "lessonQuestions": 807,
+    "quizQuestions": 72,
+    "byType": {
+      "mc": 385,
+      "fill": 268,
+      "trace": 119,
+      "order": 107
+    },
+    "programsRun": 189,
+    "programsSkipped": 0
+  },
+  "exam": {
+    "questions": 36,
+    "marksAvailable": 92
+  },
+  "challenges": {
+    "count": 24,
+    "referenceSolutionsRun": 46,
+    "pythonSkipped": 0
+  },
+  "pythonAvailable": true,
+  "notes": [],
+  "failures": []
+}
